@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# kta-device-bridge local config and spool files
+.venv/
+config.yaml
+spool/
+*.jsonl

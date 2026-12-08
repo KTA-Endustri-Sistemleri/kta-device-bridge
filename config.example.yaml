@@ -1,0 +1,36 @@
+# Sample configuration for kta-device-bridge
+# Copy to config.yaml and adjust values (or override secrets via env vars).
+
+device_id: "OVEN-01-GOM802"
+
+instrument:
+  model: "GW-INSTEK-GOM-802"   # GW-INSTEK-GOM-802 or GW-INSTEK-GOM-805
+  port: "/dev/ttyUSB0"         # Linux/Pi: /dev/ttyUSB0, Windows: COM3
+  baudrate: 9600               # Match front-panel [SHIFT]+[GPIB/RS232] setting
+  timeout_sec: 1.0
+  eol: "\n"                    # "\n" or "\r\n"
+  query_cmd: ":READ?"          # ":READ?" or ":FETCh?"
+  overload_threshold_ohm: 1000000000.0  # >= 1e9 Ohm treated as Open Loop (OL)
+
+stability:
+  poll_interval_sec: 0.1       # 10 Hz polling while session_state == "listening"
+  window_size: 4               # Consecutive samples (~0.4s) required for stability
+  rel_tol: 0.005               # Max relative spread (0.5%)
+  abs_tol: 0.005               # Absolute floor in Ohm for low resistance ranges
+  release_ol_count: 2          # Consecutive OL samples required after button release
+
+erpnext:
+  url: "https://erp.example.com"
+  api_key: "replace_with_api_key"
+  api_secret: "replace_with_api_secret"
+  verify_ssl: true
+  request_timeout_sec: 5.0
+  heartbeat_idle_sec: 2.0
+  heartbeat_active_sec: 3.0
+  spool_path: "./spool/pending_readings.jsonl"
+
+feedback:
+  mode: "console"              # "console" or "gpio"
+  pass_pin: 17
+  fail_pin: 27
+  buzzer_pin: 22

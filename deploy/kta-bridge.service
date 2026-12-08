@@ -1,0 +1,19 @@
+[Unit]
+Description=KTA Device Bridge (GW Instek GOM-802/GOM-805 to ERPNext)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=frappe
+Group=dialout
+WorkingDirectory=/home/frappe/kta-device-bridge
+EnvironmentFile=-/etc/kta-bridge/env
+ExecStart=/home/frappe/kta-device-bridge/.venv/bin/kta-bridge run --config /etc/kta-bridge/config.yaml
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
